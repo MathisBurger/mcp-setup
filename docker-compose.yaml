@@ -1,0 +1,33 @@
+version: "3.8"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c", "ollama serve"]
+
+  postgres-mcp:
+    build: ./postgres-mcp
+    container_name: postgres-mcp
+    ports:
+      - "9001:3001"
+    environment:
+      - PG_HOST=host.docker.internal
+      - PG_USER=postgres
+      - PG_PASSWORD=db_password
+      - PG_DATABASE=postgres
+    depends_on:
+      - ollama
+    networks:
+      - mcpnet
+
+networks:
+  mcpnet:
+
+volumes:
+  ollama-data:

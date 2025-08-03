@@ -1,0 +1,10 @@
+{
+  "name": "postgres-mcp",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "dependencies": {
+    "mcp-server": "^0.0.9",
+    "pg": "^8.16.3"
+  }
+}
